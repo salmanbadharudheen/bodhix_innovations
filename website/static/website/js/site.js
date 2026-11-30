@@ -310,13 +310,13 @@ if (neuralCanvas) {
 
     const makeParticles = () => {
       const isSmallScreen = window.matchMedia("(max-width: 640px)").matches;
-      const count = Math.max(isSmallScreen ? 44 : 60, Math.min(isSmallScreen ? 64 : 136, Math.round(width * height / (isSmallScreen ? 16000 : 16000))));
+      const count = Math.max(isSmallScreen ? 60 : 88, Math.min(isSmallScreen ? 84 : 168, Math.round(width * height / 9000)));
 
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
-        y: Math.random() * height,
+        y: Math.random() * height * .9,
         depth: .18 + Math.random() * .82,
-        radius: .8 + Math.random() * 1.45,
+        radius: .8 + Math.random() * 1.1,
         vx: (Math.random() - .5) * 18,
         vy: (Math.random() - .5) * 13,
         hue: Math.random() > .52 ? 192 : 258,
@@ -344,8 +344,8 @@ if (neuralCanvas) {
       if (animate) elapsed += delta;
       context.clearRect(0, 0, width, height);
 
-      const pointerX = pointer.x * 17;
-      const pointerY = pointer.y * 17;
+      const pointerX = pointer.x * 30;
+      const pointerY = pointer.y * 30;
 
       context.save();
       context.globalCompositeOperation = "lighter";
@@ -416,7 +416,7 @@ if (neuralCanvas) {
         }
       }
 
-      context.lineWidth = .7;
+      context.lineWidth = .65;
       for (let group = 0; group < connectionPaths.length; group += 1) {
         const path = connectionPaths[group];
         if (!path.length) continue;
@@ -426,7 +426,7 @@ if (neuralCanvas) {
           context.lineTo(path[index + 2], path[index + 3]);
         }
         context.strokeStyle = group >= 4 ? "rgb(157, 121, 255)" : "rgb(75, 204, 255)";
-        context.globalAlpha = .08 + (group % 4) * .05;
+        context.globalAlpha = .05 + (group % 4) * .025;
         context.stroke();
       }
 
@@ -438,8 +438,8 @@ if (neuralCanvas) {
         const pulse = animate ? .78 + Math.sin(elapsed * 1.3 + index) * .22 : .8;
         const radius = particle.radius * (.45 + particle.depth * .72);
         context.beginPath();
-        context.arc(x, y, radius * 2.8, 0, Math.PI * 2);
-        context.fillStyle = `hsla(${particle.hue}, 100%, 68%, ${(.055 + particle.depth * .09) * pulse})`;
+        context.arc(x, y, radius * 3.1, 0, Math.PI * 2);
+        context.fillStyle = `hsla(${particle.hue}, 100%, 68%, ${(.16 + particle.depth * .17) * pulse})`;
         context.fill();
         context.beginPath();
         context.arc(x, y, radius, 0, Math.PI * 2);
@@ -449,8 +449,8 @@ if (neuralCanvas) {
       context.restore();
 
       if (animate) {
-        pointer.x += (pointer.targetX - pointer.x) * .035;
-        pointer.y += (pointer.targetY - pointer.y) * .035;
+        pointer.x += (pointer.targetX - pointer.x) * .1;
+        pointer.y += (pointer.targetY - pointer.y) * .1;
       } else {
         pointer.x = 0;
         pointer.y = 0;
