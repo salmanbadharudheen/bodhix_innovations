@@ -15,16 +15,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'website/css/style.css' %}?v=40">
-  <script src="{% static 'website/js/site.js' %}?v=17" defer></script>
+  <link rel="stylesheet" href="{% static 'website/css/style.css' %}?v=48">
+  <script src="{% static 'website/js/site.js' %}?v=20" defer></script>
 </head>
 <body class="service-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand-logo-link" href="{% url 'home' %}#top">
-      <img class="brand-logo" src="{% static 'website/images/bodhix_innovations_logo.png' %}" alt="BODHIX Innovations">
+      <img class="brand-logo" src="{% static 'website/images/BI_whitelogo.png' %}" alt="BODHIX Innovations">
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation">
       <span class="menu-toggle__label">Menu</span>
       <span class="menu-toggle__icon" aria-hidden="true"></span>
     </button>
@@ -111,30 +111,8 @@
       </div>
     </section>
 
-    <section class="service-detail service-detail--data" id="service-data-intelligence" aria-labelledby="data-service-title" data-parallax-section>
-      <span class="service-detail__backdrop" aria-hidden="true" data-parallax-layer="0.1">03</span>
-      <div class="service-detail__inner">
-        <div class="service-detail__visual" data-parallax-layer="-0.13">
-          <img src="{% static 'website/images/service-web.jpg' %}" alt="Analytics dashboard displayed on a laptop" loading="lazy">
-          <span class="service-detail__visual-label">Insight / 03</span>
-        </div>
-        <div class="service-detail__copy">
-          <p class="eyebrow">03 / Data &amp; intelligence</p>
-          <h2 id="data-service-title">Data &amp; intelligence</h2>
-          <p>Bring scattered information into a clearer view and make useful reporting easier to access and understand</p>
-          <ul>
-            <li>Data foundations and organisation</li>
-            <li>Reporting and visual dashboards</li>
-            <li>Analytics and insight tools</li>
-            <li>Decision-support experiences</li>
-          </ul>
-          <a class="text-link" href="#services-contact">Discuss data &amp; intelligence <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
     <section class="service-detail service-detail--commerce service-detail--reverse" id="service-digital-commerce" aria-labelledby="commerce-service-title" data-parallax-section>
-      <span class="service-detail__backdrop" aria-hidden="true" data-parallax-layer="-0.12">04</span>
+      <span class="service-detail__backdrop" aria-hidden="true" data-parallax-layer="-0.12">03</span>
       <div class="service-detail__inner">
         <div class="service-detail__visual service-detail__visual--concept" data-parallax-layer="0.13">
           <div class="service-art service-art--commerce" aria-hidden="true">
@@ -143,10 +121,10 @@
             <span class="service-art__product service-art__product--second">CHOOSE</span>
             <span class="service-art__checkout">CHECKOUT <span aria-hidden="true">↗</span></span>
           </div>
-          <span class="service-detail__visual-label">Commerce / 04</span>
+          <span class="service-detail__visual-label">Commerce / 03</span>
         </div>
         <div class="service-detail__copy">
-          <p class="eyebrow">04 / Digital commerce</p>
+          <p class="eyebrow">03 / Digital commerce</p>
           <h2 id="commerce-service-title">Digital commerce</h2>
           <p>Create a straightforward online experience that helps customers discover choose and purchase your products or services</p>
           <ul>
@@ -168,10 +146,10 @@
       </div>
       <div class="service-grid">
         <article class="service-card service-card--brand" id="service-brand-identity">
-          <span class="service-card__number">05</span>
+          <span class="service-card__number">04</span>
           <figure class="service-card__media">
             <img src="{% static 'website/images/service-brand.jpg' %}" alt="Brand designer developing a visual identity on a tablet" loading="lazy">
-            <span>Identity / 05</span>
+            <span>Identity / 04</span>
           </figure>
           <h3>Brand identity</h3>
           <p>Build a memorable brand with a strong look and voice</p>
@@ -184,10 +162,10 @@
           <a href="#services-contact" aria-label="Discuss brand identity">Discuss this service <span aria-hidden="true">↗</span></a>
         </article>
         <article class="service-card service-card--graphic" id="service-graphic-design">
-          <span class="service-card__number">06</span>
+          <span class="service-card__number">05</span>
           <figure class="service-card__media">
             <img src="{% static 'website/images/service-graphic.jpg' %}" alt="Paintbrushes creating a vibrant graphic design palette" loading="lazy">
-            <span>Visuals / 06</span>
+            <span>Visuals / 05</span>
           </figure>
           <h3>Graphic design</h3>
           <p>Create creative visuals that capture attention and communicate clearly</p>
@@ -200,7 +178,7 @@
           <a href="#services-contact" aria-label="Discuss graphic design">Discuss this service <span aria-hidden="true">↗</span></a>
         </article>
         <article class="service-card service-card--marketing" id="service-content-creation">
-          <span class="service-card__number">07</span>
+          <span class="service-card__number">06</span>
           <div class="service-card__symbol" aria-hidden="true">▶</div>
           <h3>Content creation</h3>
           <p>Photos videos and words that tell your story with purpose</p>
@@ -213,7 +191,7 @@
           <a href="#services-contact" aria-label="Discuss content creation">Discuss this service <span aria-hidden="true">↗</span></a>
         </article>
         <article class="service-card service-card--marketing" id="service-social-media">
-          <span class="service-card__number">08</span>
+          <span class="service-card__number">07</span>
           <div class="service-card__symbol service-card__symbol--violet" aria-hidden="true">◎</div>
           <h3>Social media management</h3>
           <p>Build a consistent engaging presence that connects with your audience</p>

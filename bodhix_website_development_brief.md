@@ -59,7 +59,7 @@ Use this as proposed website copy direction, not as additional text extracted fr
 Ideas into experiences. Technology into impact.
 
 **Supporting paragraph:**  
-BODHIX Innovations brings creativity and technology together to build digital experiences that help businesses move forward. From websites and applications to intelligent automation and data-driven solutions, we turn ambitious ideas into practical outcomes.
+BODHIX Innovations brings creativity and technology together to build digital experiences that help businesses move forward. From websites and applications to intelligent automation and digital commerce, we turn ambitious ideas into practical outcomes.
 
 **Primary CTA:** Start a Project  
 **Secondary CTA:** Explore Our Services
@@ -94,15 +94,7 @@ Make repetitive work smarter and business processes more efficient.
 - Document processing and information extraction
 - Intelligent integrations between business systems
 
-### C. Data & Intelligence
-Turn business information into clearer decisions.
-- Data analytics and reporting
-- Business intelligence dashboards
-- Data cleaning and transformation
-- Database design and management
-- Reporting automation and operational insights
-
-### D. Digital Commerce
+### C. Digital Commerce
 Create useful, customer-friendly digital buying experiences.
 - E-commerce store development
 - Online catalogue and product management
@@ -139,7 +131,7 @@ Suggested heading: “Where creativity meets technology.”
 Explain that BODHIX shapes ideas, designs experiences and builds technology that works in everyday business.
 
 ### Section 3 — Services
-Present four service categories: Software Solutions, AI & Automation, Data & Intelligence, and Digital Commerce. Use simple icons or custom abstract visuals, short descriptions and clear links.
+Present three service categories: Software Solutions, AI & Automation, and Digital Commerce. Use simple icons or custom abstract visuals, short descriptions and clear links.
 
 ### Section 4 — Why BODHIX
 Suggested themes:
@@ -236,4 +228,4 @@ Before launch, confirm:
 
 Create a premium, responsive website for BODHIX Innovations, a creative technology company that turns ideas into digital experiences. The brand combines clever technology with bold imagination. Use the supplied official logo without modifying it. Follow the brand guide: black (#000000), the official BODHIX gradient, Syncopate for display typography and Montserrat for body text. The visual direction is minimal, modern, confident and creative, with generous whitespace, strong typography, restrained gradient accents and smooth, accessible motion.
 
-Build a homepage with: hero, brand introduction, services, why BODHIX, selected work, process, closing CTA and footer. Create service sections for Software Solutions, AI & Automation, Data & Intelligence, and Digital Commerce. Include About, Services, Work, optional Insights and Contact pages. Use the messaging “We turn ideas into experiences” and “Let’s think beyond digital.” Make the content clear, human and outcome-focused. Do not invent clients, testimonials, statistics, addresses or contact details. Use placeholders for information that has not yet been provided. Ensure mobile responsiveness, accessibility, SEO basics, fast loading and a functional, secure contact form.
+Build a homepage with: hero, brand introduction, services, why BODHIX, selected work, process, closing CTA and footer. Create service sections for Software Solutions, AI & Automation, and Digital Commerce. Include About, Services, Work, optional Insights and Contact pages. Use the messaging “We turn ideas into experiences” and “Let’s think beyond digital.” Make the content clear, human and outcome-focused. Do not invent clients, testimonials, statistics, addresses or contact details. Use placeholders for information that has not yet been provided. Ensure mobile responsiveness, accessibility, SEO basics, fast loading and a functional, secure contact form.

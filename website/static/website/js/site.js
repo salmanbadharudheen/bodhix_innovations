@@ -1,16 +1,11 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#primary-navigation");
 const siteHeader = document.querySelector(".site-header");
+const mobileNavigationQuery = window.matchMedia("(max-width: 800px)");
 
 if (siteHeader) {
   const updateHeaderVisibility = () => {
-    const isVisible = window.scrollY > 24;
-    siteHeader.classList.toggle("is-visible", isVisible);
-
-    if (!isVisible && menuButton && navigation) {
-      menuButton.setAttribute("aria-expanded", "false");
-      navigation.classList.remove("is-open");
-    }
+    siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
   };
 
   window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
@@ -18,26 +13,53 @@ if (siteHeader) {
 }
 
 if (menuButton && navigation) {
-  const closeMenu = () => {
-    menuButton.setAttribute("aria-expanded", "false");
-    navigation.classList.remove("is-open");
+  const setMenuOpen = (isOpen) => {
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    navigation.classList.toggle("is-open", isOpen);
+    if (siteHeader) siteHeader.classList.toggle("menu-is-open", isOpen);
+    document.documentElement.classList.toggle("menu-open", isOpen);
+    document.body.classList.toggle("menu-open", isOpen);
   };
 
   menuButton.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    menuButton.setAttribute("aria-expanded", String(!isOpen));
-    navigation.classList.toggle("is-open", !isOpen);
+    setMenuOpen(!isOpen);
   });
 
   navigation.addEventListener("click", (event) => {
-    if (event.target instanceof HTMLAnchorElement) {
-      closeMenu();
+    if (event.target === navigation || (event.target instanceof Element && event.target.closest("a[href]"))) {
+      setMenuOpen(false);
     }
   });
 
   document.addEventListener("keydown", (event) => {
+    if (menuButton.getAttribute("aria-expanded") !== "true") return;
+
     if (event.key === "Escape") {
-      closeMenu();
+      setMenuOpen(false);
+      menuButton.focus();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusableItems = [menuButton, ...navigation.querySelectorAll("a[href]")];
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!mobileNavigationQuery.matches && menuButton.getAttribute("aria-expanded") === "true") {
+      setMenuOpen(false);
     }
   });
 }
@@ -80,8 +102,28 @@ const experienceSection = document.querySelector("[data-experience-section]");
 
 if (experienceSection) {
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const experienceVisual = experienceSection.querySelector("[data-experience-visual]");
+  const ideasScene = experienceSection.querySelector("[data-ideas-scene]");
+  const depthElements = Array.from(experienceSection.querySelectorAll("[data-parallax-depth]"));
+  const particlesContainer = experienceSection.querySelector("[data-intro-particles]");
 
+  // Spawn soft glowing particles
+  if (particlesContainer && !motionPreference.matches) {
+    const particleCount = window.innerWidth < 640 ? 12 : 24;
+    for (let i = 0; i < particleCount; i++) {
+      const p = document.createElement("span");
+      p.className = "intro__particle";
+      const size = Math.random() * 4 + 2;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.top = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${Math.random() * 8 + 6}s`;
+      p.style.animationDelay = `${Math.random() * 5}s`;
+      particlesContainer.appendChild(p);
+    }
+  }
+
+  // Intersection observer for section reveal
   if (motionPreference.matches || !("IntersectionObserver" in window)) {
     experienceSection.classList.add("is-visible");
   } else {
@@ -91,53 +133,56 @@ if (experienceSection) {
         experienceSection.classList.add("is-visible");
         revealObserver.disconnect();
       }
-    }, { threshold: 0.2 });
+    }, { threshold: 0.15 });
     revealObserver.observe(experienceSection);
   }
 
-  if (experienceVisual && !motionPreference.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  // Mouse 3D perspective & multi-layer parallax
+  if (ideasScene && !motionPreference.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let mouseFrame;
     experienceSection.addEventListener("pointermove", (event) => {
       const bounds = experienceSection.getBoundingClientRect();
-      const x = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
-      const y = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
-      experienceVisual.style.setProperty("--pointer-x", `${x * 18}px`);
-      experienceVisual.style.setProperty("--pointer-y", `${y * 18}px`);
+      const nx = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+      const ny = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+
+      if (mouseFrame) cancelAnimationFrame(mouseFrame);
+      mouseFrame = requestAnimationFrame(() => {
+        ideasScene.style.transform = `rotateY(${nx * 14}deg) rotateX(${-ny * 12}deg)`;
+        depthElements.forEach((el) => {
+          const depth = parseFloat(el.dataset.parallaxDepth) || 0.1;
+          const tx = nx * depth * 45;
+          const ty = ny * depth * 40;
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        });
+      });
     });
+
     experienceSection.addEventListener("pointerleave", () => {
-      experienceVisual.style.setProperty("--pointer-x", "0px");
-      experienceVisual.style.setProperty("--pointer-y", "0px");
+      if (mouseFrame) cancelAnimationFrame(mouseFrame);
+      ideasScene.style.transform = "rotateY(0deg) rotateX(0deg)";
+      depthElements.forEach((el) => {
+        el.style.transform = "translate3d(0, 0, 0)";
+      });
     });
   }
+}
 
-  if (!motionPreference.matches) {
-    let parallaxFrame;
+const servicesShowcase = document.querySelector("[data-services-showcase]");
 
-    const updateExperienceParallax = () => {
-      parallaxFrame = undefined;
-      const bounds = experienceSection.getBoundingClientRect();
-      const viewportCenter = window.innerHeight / 2;
-      const sectionCenter = bounds.top + bounds.height / 2;
-      const progress = Math.max(-1, Math.min(1, (viewportCenter - sectionCenter) / (window.innerHeight + bounds.height)));
+if (servicesShowcase) {
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      experienceSection.style.setProperty("--scroll-wash-one", `${progress * -110}px`);
-      experienceSection.style.setProperty("--scroll-wash-two", `${progress * 75}px`);
-      experienceSection.style.setProperty("--scroll-ring", `${progress * 55}px`);
-      experienceSection.style.setProperty("--scroll-heading", `${progress * -18}px`);
-      experienceSection.style.setProperty("--scroll-visual", `${progress * -45}px`);
-      experienceSection.style.setProperty("--scroll-word-left", `${progress * 65}px`);
-      experienceSection.style.setProperty("--scroll-word-right", `${progress * -75}px`);
-      experienceSection.style.setProperty("--scroll-rotate", `${progress * 8}deg`);
-    };
-
-    const requestExperienceParallax = () => {
-      if (!parallaxFrame) {
-        parallaxFrame = window.requestAnimationFrame(updateExperienceParallax);
+  if (motionPreference.matches || !("IntersectionObserver" in window)) {
+    servicesShowcase.classList.add("is-visible");
+  } else {
+    servicesShowcase.classList.add("has-motion");
+    const revealObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        servicesShowcase.classList.add("is-visible");
+        revealObserver.disconnect();
       }
-    };
-
-    window.addEventListener("scroll", requestExperienceParallax, { passive: true });
-    window.addEventListener("resize", requestExperienceParallax);
-    updateExperienceParallax();
+    }, { threshold: 0.12 });
+    revealObserver.observe(servicesShowcase);
   }
 }
 
@@ -186,6 +231,62 @@ if (creativeShowcase) {
     window.addEventListener("resize", requestCreativeParallax);
     updateCreativeParallax();
   }
+
+  if (!motionPreference.matches && window.matchMedia("(pointer: fine)").matches) {
+    const art = creativeShowcase.querySelector("[data-creative-parallax]");
+    const composition = creativeShowcase.querySelector(".creative-image-composition");
+
+    if (art && composition) {
+      art.addEventListener("pointermove", (event) => {
+        const bounds = art.getBoundingClientRect();
+        const x = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+        const y = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+        composition.style.transform = `rotateY(${x * 3.5}deg) rotateX(${y * -2.5}deg) translate3d(${x * 4}px, ${y * 3}px, 0)`;
+      });
+
+      art.addEventListener("pointerleave", () => {
+        composition.style.transform = "";
+      });
+    }
+  }
+}
+
+const processSection = document.querySelector("[data-process]");
+
+if (processSection) {
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (motionPreference.matches || !("IntersectionObserver" in window)) {
+    processSection.classList.add("is-visible");
+  } else {
+    processSection.classList.add("has-motion");
+    const processRevealObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        processSection.classList.add("is-visible");
+        processRevealObserver.disconnect();
+      }
+    }, { threshold: 0.12 });
+    processRevealObserver.observe(processSection);
+  }
+
+  const processStages = Array.from(processSection.querySelectorAll("[data-process-stage]"));
+  const processPanels = Array.from(processSection.querySelectorAll("[data-process-panel]"));
+  const activateProcessStage = (index) => {
+    processStages.forEach((stage, stageIndex) => {
+      const active = stageIndex === index;
+      stage.closest("li").classList.toggle("is-active", active);
+      stage.setAttribute("aria-pressed", String(active));
+    });
+    processPanels.forEach((panel, panelIndex) => {
+      panel.classList.toggle("is-active", panelIndex === index);
+    });
+  };
+
+  processStages.forEach((stage, index) => {
+    stage.addEventListener("pointerenter", () => activateProcessStage(index));
+    stage.addEventListener("focus", () => activateProcessStage(index));
+    stage.addEventListener("click", () => activateProcessStage(index));
+  });
 }
 
 const neuralCanvas = document.querySelector("[data-neural-background]");
@@ -493,5 +594,27 @@ if (heroCarousel) {
     reducedMotion.addEventListener("change", startAutoAdvance);
     showSlide(activeIndex >= 0 ? activeIndex : 0);
     startAutoAdvance();
+
+    const sliceComposition = document.querySelector(".hero__slice-composition");
+    const graphicSlide = document.querySelector(".hero__slide--graphic");
+    if (sliceComposition && graphicSlide && !reducedMotion.matches) {
+      let tiltFrame;
+      const handleSliceMove = (e) => {
+        if (!graphicSlide.classList.contains("is-active")) return;
+        const rect = sliceComposition.getBoundingClientRect();
+        const x = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const y = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        if (tiltFrame) cancelAnimationFrame(tiltFrame);
+        tiltFrame = requestAnimationFrame(() => {
+          sliceComposition.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
+        });
+      };
+      const handleSliceLeave = () => {
+        if (tiltFrame) cancelAnimationFrame(tiltFrame);
+        sliceComposition.style.transform = "rotateY(0deg) rotateX(0deg)";
+      };
+      graphicSlide.addEventListener("mousemove", handleSliceMove, { passive: true });
+      graphicSlide.addEventListener("mouseleave", handleSliceLeave);
+    }
   }
 }

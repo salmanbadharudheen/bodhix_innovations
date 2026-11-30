@@ -32,34 +32,50 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse('home'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'website/images/bodhix_innovations_logo.png')
+        self.assertContains(response, 'website/images/BI_whitelogo.png')
         self.assertContains(response, 'aria-label="Opening navigation"')
+        self.assertContains(response, 'Scroll to explore', count=1)
         self.assertContains(response, 'data-hero-carousel')
         self.assertContains(response, 'data-neural-background')
-        self.assertContains(response, 'website/images/intro-orb-hd.svg')
         self.assertNotContains(response, '<video')
         self.assertNotContains(response, 'showreel')
         self.assertNotContains(response, 'video-note')
-        self.assertContains(response, '1 of 7: Ideas into experiences')
-        self.assertContains(response, '2 of 7: Software solutions')
-        self.assertContains(response, '3 of 7: AI and automation')
-        self.assertContains(response, '4 of 7: Data and intelligence')
-        self.assertContains(response, '5 of 7: Digital commerce')
-        self.assertContains(response, '6 of 7: Brand identity')
-        self.assertContains(response, '7 of 7: Creative marketing')
+        self.assertContains(response, '1 of 6: Ideas into experiences')
+        self.assertContains(response, '2 of 6: Software solutions')
+        self.assertContains(response, '3 of 6: AI and automation')
+        self.assertContains(response, '4 of 6: Digital commerce')
+        self.assertContains(response, '5 of 6: Brand identity')
+        self.assertContains(response, '6 of 6: Creative marketing')
+        for slide_number in ('01', '02', '03', '04', '05', '06'):
+            self.assertNotContains(response, f'<span>{slide_number} / 06</span>')
         self.assertContains(response, 'hero__slide--software')
         self.assertContains(response, 'hero__slide--ai')
-        self.assertContains(response, 'hero__slide--data')
+        self.assertNotContains(response, 'hero__slide--data')
         self.assertContains(response, 'hero__slide--commerce')
-        self.assertContains(response, 'website/images/software-dark-abstract.svg', count=2)
+        self.assertContains(response, 'alt="Online shopping cart on a laptop with colorful lighting"')
         self.assertContains(response, 'hero__slide--brand')
+        self.assertContains(response, 'hero__brand-arch')
+        self.assertContains(response, 'hero__brand-guide')
+        self.assertContains(response, 'hero__brand-detail')
         self.assertContains(response, 'hero__slide--graphic')
-        self.assertContains(response, 'hero__diagram--ai')
-        self.assertContains(response, 'hero__diagram--data')
+        self.assertContains(response, 'Data &amp;<br>Intelligence')
         self.assertContains(response, 'id="services"')
         self.assertContains(response, 'id="about"')
         self.assertContains(response, 'id="process"')
         self.assertContains(response, 'id="contact"')
+
+    def test_process_section_has_five_interactive_stages_and_approach_link(self):
+        response = self.client.get(reverse('home'))
+
+        self.assertContains(response, 'id="process"')
+        self.assertContains(response, 'From')
+        self.assertContains(response, "what's next")
+        self.assertContains(response, 'href="/approach/"')
+        self.assertContains(response, 'data-process-stage=', count=5)
+        self.assertContains(response, 'data-process-panel=', count=5)
+        self.assertContains(response, 'A considered process gives good ideas the space to become useful digital experiences.')
+        self.assertContains(response, 'Understand the people, challenge and opportunity.')
+        self.assertContains(response, 'Launch, learn and improve the experience based on how it is used.')
 
     def test_featured_service_slides_link_to_their_service_cards(self):
         response = self.client.get(reverse('home'))
@@ -67,7 +83,6 @@ class HomePageTests(TestCase):
         for service_id in (
             'service-software-solutions',
             'service-ai-automation',
-            'service-data-intelligence',
             'service-digital-commerce',
             'service-brand-identity',
             'service-graphic-design',
@@ -134,7 +149,7 @@ class HomePageTests(TestCase):
         self.assertContains(response, 'name="message"')
         self.assertContains(response, 'https://wa.me/971541830378')
         self.assertContains(response, '<option>AI and automation</option>')
-        self.assertContains(response, '<option>Data and intelligence</option>')
+        self.assertNotContains(response, '<option>Data and intelligence</option>')
         self.assertContains(response, '<option>Brand identity</option>')
         self.assertContains(response, '<option>Social media management</option>')
 
@@ -181,11 +196,10 @@ class HomePageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Ideas into')
-        self.assertContains(response, 'data-parallax-section', count=6)
+        self.assertContains(response, 'data-parallax-section', count=5)
         for service_id in (
             'service-software-solutions',
             'service-ai-automation',
-            'service-data-intelligence',
             'service-digital-commerce',
             'service-brand-identity',
             'service-graphic-design',
@@ -216,9 +230,8 @@ class HomePageTests(TestCase):
                 self.assertContains(response, 'aria-label="Footer navigation"')
                 self.assertContains(response, 'aria-label="Service links"')
 
-    def test_headings_and_main_copy_have_no_commas_or_full_stops(self):
+    def test_non_home_headings_and_main_copy_have_no_commas_or_full_stops(self):
         for page_name in (
-            'home',
             'about',
             'services',
             'work',
