@@ -125,6 +125,7 @@ class HomePageTests(TestCase):
         response = self.client.get(reverse('approach'))
 
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'class="approach-page"')
         self.assertContains(response, 'id="approach-page-title"')
         self.assertContains(response, 'id="approach-steps"')
         for step in ('Discover', 'Define', 'Design', 'Build', 'Launch &amp; improve'):
@@ -179,6 +180,7 @@ class HomePageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'class="work-page-hero"')
+        self.assertContains(response, 'class="work-page"')
         self.assertNotContains(response, 'class="service-page-hero"')
         self.assertContains(response, 'id="work-page-title"')
         self.assertContains(response, 'Case studies coming soon')
@@ -210,6 +212,33 @@ class HomePageTests(TestCase):
                 self.assertContains(response, f'id="{service_id}"')
         self.assertContains(response, 'Human review and clear boundaries')
         self.assertContains(response, 'Brand &amp; marketing')
+        for image in (
+            'software-development.jpeg',
+            'ai-automation.jpg.jpeg',
+            'ECommerce.jpg.jpeg',
+            'service-brand.jpg',
+            'service-graphic.jpg',
+            'Creative.jpg.jpeg',
+            'Branding.jpg.jpeg',
+        ):
+            with self.subTest(image=image):
+                self.assertContains(response, f'website/images/{image}')
+        self.assertNotContains(response, 'service-web.jpg')
+        for service_number in (
+            '01 — 08',
+            '01 / Software solutions',
+            '02 / AI &amp; automation',
+            '03 / Digital commerce',
+            'Software / 01',
+            'Identity / 04',
+            'Visuals / 05',
+            'Content / 06',
+            'Campaigns / 07',
+            'service-card__number',
+            'service-detail__backdrop',
+        ):
+            with self.subTest(service_number=service_number):
+                self.assertNotContains(response, service_number)
 
     def test_public_pages_have_canonical_urls_and_shared_footer_links(self):
         expected_paths = {

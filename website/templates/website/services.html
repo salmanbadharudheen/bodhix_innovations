@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore BODHIX Innovations services across software, AI and data, digital commerce, brand identity, creative content and social media.">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#090810">
   <link rel="canonical" href="{{ site_base_url }}{% url 'services' %}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Services — BODHIX Innovations">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'website/css/style.css' %}?v=48">
+  <link rel="stylesheet" href="{% static 'website/css/style.css' %}?v=50">
   <script src="{% static 'website/js/site.js' %}?v=20" defer></script>
 </head>
 <body class="service-page">
@@ -39,7 +39,7 @@
 
   <main id="main">
     <section class="service-page-hero" id="top" aria-labelledby="services-page-title" data-parallax-section>
-      <img class="service-page-hero__image" src="{% static 'website/images/service-web.jpg' %}" alt="" aria-hidden="true" data-parallax-layer="-0.18">
+      <img class="service-page-hero__image" src="{% static 'website/images/software-development.jpeg' %}" alt="" aria-hidden="true" data-parallax-layer="-0.18">
       <span class="service-page-hero__glow service-page-hero__glow--one" aria-hidden="true" data-parallax-layer="0.12"></span>
       <span class="service-page-hero__glow service-page-hero__glow--two" aria-hidden="true" data-parallax-layer="-0.1"></span>
       <nav class="intro-nav" aria-label="Opening navigation">
@@ -56,19 +56,17 @@
       </div>
       <div class="service-page-hero__foot">
         <span>DESIGN / BUILD / GROW</span>
-        <span>01 — 08</span>
       </div>
     </section>
 
     <section class="service-detail service-detail--software" id="service-software-solutions" aria-labelledby="software-solutions-title" data-parallax-section>
-      <span class="service-detail__backdrop" aria-hidden="true" data-parallax-layer="0.12">01</span>
       <div class="service-detail__inner">
         <div class="service-detail__visual" data-parallax-layer="-0.14">
-          <img src="{% static 'website/images/service-software.jpg' %}" alt="Software interface and development workspace" loading="lazy">
-          <span class="service-detail__visual-label">Software / 01</span>
+          <img src="{% static 'website/images/service-software.jpg' %}" alt="A team working together on software projects" loading="lazy">
+          <span class="service-detail__visual-label">Software</span>
         </div>
         <div class="service-detail__copy">
-          <p class="eyebrow">01 / Software solutions</p>
+          <p class="eyebrow">Software solutions</p>
           <h2 id="software-solutions-title">Software solutions</h2>
           <p>Plan and build digital products around your users your operations and the way your business needs to work</p>
           <ul>
@@ -83,21 +81,13 @@
     </section>
 
     <section class="service-detail service-detail--ai service-detail--reverse" id="service-ai-automation" aria-labelledby="ai-service-title" data-parallax-section>
-      <span class="service-detail__backdrop" aria-hidden="true" data-parallax-layer="-0.1">02</span>
       <div class="service-detail__inner">
-        <div class="service-detail__visual service-detail__visual--concept" data-parallax-layer="0.14">
-          <div class="service-art service-art--ai" aria-hidden="true">
-            <span class="service-art__eyebrow">A considered workflow</span>
-            <span class="service-art__step service-art__step--one">A task begins</span>
-            <span class="service-art__step service-art__step--two">A tool assists</span>
-            <span class="service-art__step service-art__step--three">A person decides</span>
-            <span class="service-art__connector service-art__connector--one"></span>
-            <span class="service-art__connector service-art__connector--two"></span>
-          </div>
-          <span class="service-detail__visual-label">AI / 02</span>
+        <div class="service-detail__visual" data-parallax-layer="0.14">
+          <img src="{% static 'website/images/ai-automation.jpg.jpeg' %}" alt="AI-inspired portrait illuminated by blue digital light" loading="lazy">
+          <span class="service-detail__visual-label">AI &amp; automation</span>
         </div>
         <div class="service-detail__copy">
-          <p class="eyebrow">02 / AI &amp; automation</p>
+          <p class="eyebrow">AI &amp; automation</p>
           <h2 id="ai-service-title">AI &amp; automation</h2>
           <p>Explore where automation or AI-assisted tools could make everyday work simpler with people kept in control of important decisions</p>
           <ul>
@@ -112,19 +102,13 @@
     </section>
 
     <section class="service-detail service-detail--commerce service-detail--reverse" id="service-digital-commerce" aria-labelledby="commerce-service-title" data-parallax-section>
-      <span class="service-detail__backdrop" aria-hidden="true" data-parallax-layer="-0.12">03</span>
       <div class="service-detail__inner">
-        <div class="service-detail__visual service-detail__visual--concept" data-parallax-layer="0.13">
-          <div class="service-art service-art--commerce" aria-hidden="true">
-            <span class="service-art__eyebrow">A clear customer journey</span>
-            <span class="service-art__product">DISCOVER</span>
-            <span class="service-art__product service-art__product--second">CHOOSE</span>
-            <span class="service-art__checkout">CHECKOUT <span aria-hidden="true">↗</span></span>
-          </div>
-          <span class="service-detail__visual-label">Commerce / 03</span>
+        <div class="service-detail__visual" data-parallax-layer="0.13">
+          <img src="{% static 'website/images/ECommerce.jpg.jpeg' %}" alt="Online shopping cart on a laptop with colorful lighting" loading="lazy">
+          <span class="service-detail__visual-label">Digital commerce</span>
         </div>
         <div class="service-detail__copy">
-          <p class="eyebrow">03 / Digital commerce</p>
+          <p class="eyebrow">Digital commerce</p>
           <h2 id="commerce-service-title">Digital commerce</h2>
           <p>Create a straightforward online experience that helps customers discover choose and purchase your products or services</p>
           <ul>
@@ -146,10 +130,9 @@
       </div>
       <div class="service-grid">
         <article class="service-card service-card--brand" id="service-brand-identity">
-          <span class="service-card__number">04</span>
           <figure class="service-card__media">
             <img src="{% static 'website/images/service-brand.jpg' %}" alt="Brand designer developing a visual identity on a tablet" loading="lazy">
-            <span>Identity / 04</span>
+            <span>Identity</span>
           </figure>
           <h3>Brand identity</h3>
           <p>Build a memorable brand with a strong look and voice</p>
@@ -162,10 +145,9 @@
           <a href="#services-contact" aria-label="Discuss brand identity">Discuss this service <span aria-hidden="true">↗</span></a>
         </article>
         <article class="service-card service-card--graphic" id="service-graphic-design">
-          <span class="service-card__number">05</span>
           <figure class="service-card__media">
             <img src="{% static 'website/images/service-graphic.jpg' %}" alt="Paintbrushes creating a vibrant graphic design palette" loading="lazy">
-            <span>Visuals / 05</span>
+            <span>Visuals</span>
           </figure>
           <h3>Graphic design</h3>
           <p>Create creative visuals that capture attention and communicate clearly</p>
@@ -178,8 +160,10 @@
           <a href="#services-contact" aria-label="Discuss graphic design">Discuss this service <span aria-hidden="true">↗</span></a>
         </article>
         <article class="service-card service-card--marketing" id="service-content-creation">
-          <span class="service-card__number">06</span>
-          <div class="service-card__symbol" aria-hidden="true">▶</div>
+          <figure class="service-card__media">
+            <img src="{% static 'website/images/Creative.jpg.jpeg' %}" alt="Colorful creative imagery for visual content" loading="lazy">
+            <span>Content</span>
+          </figure>
           <h3>Content creation</h3>
           <p>Photos videos and words that tell your story with purpose</p>
           <ul class="service-card__list">
@@ -191,8 +175,10 @@
           <a href="#services-contact" aria-label="Discuss content creation">Discuss this service <span aria-hidden="true">↗</span></a>
         </article>
         <article class="service-card service-card--marketing" id="service-social-media">
-          <span class="service-card__number">07</span>
-          <div class="service-card__symbol service-card__symbol--violet" aria-hidden="true">◎</div>
+          <figure class="service-card__media">
+            <img src="{% static 'website/images/Branding.jpg.jpeg' %}" alt="Colorful portrait artwork for a social media campaign" loading="lazy">
+            <span>Campaigns</span>
+          </figure>
           <h3>Social media management</h3>
           <p>Build a consistent engaging presence that connects with your audience</p>
           <ul class="service-card__list">
