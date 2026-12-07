@@ -526,6 +526,7 @@ if (heroCarousel) {
   let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
   let autoAdvanceTimer;
   let userPaused = false;
+  const slideDuration = 3000;
 
   const showSlide = (index) => {
     activeIndex = (index + slides.length) % slides.length;
@@ -548,10 +549,12 @@ if (heroCarousel) {
     if (currentCount) {
       currentCount.textContent = String(activeIndex + 1).padStart(2, "0");
     }
+
+    startAutoAdvance();
   };
 
   const stopAutoAdvance = () => {
-    window.clearInterval(autoAdvanceTimer);
+    window.clearTimeout(autoAdvanceTimer);
     autoAdvanceTimer = undefined;
   };
 
@@ -560,7 +563,10 @@ if (heroCarousel) {
     if (userPaused || reducedMotion.matches || document.hidden || heroCarousel.matches(":hover") || heroCarousel.contains(document.activeElement)) {
       return;
     }
-    autoAdvanceTimer = window.setInterval(() => showSlide(activeIndex + 1), 6000);
+    autoAdvanceTimer = window.setTimeout(() => {
+      autoAdvanceTimer = undefined;
+      showSlide(activeIndex + 1);
+    }, slideDuration);
   };
 
   if (slides.length > 1 && previousButton && nextButton) {
