@@ -560,7 +560,7 @@ if (heroCarousel) {
 
   const startAutoAdvance = () => {
     stopAutoAdvance();
-    if (userPaused || reducedMotion.matches || document.hidden || heroCarousel.matches(":hover") || heroCarousel.contains(document.activeElement)) {
+    if (userPaused || reducedMotion.matches || document.hidden) {
       return;
     }
     autoAdvanceTimer = window.setTimeout(() => {
@@ -588,14 +588,6 @@ if (heroCarousel) {
         }
       });
     }
-    heroCarousel.addEventListener("mouseenter", stopAutoAdvance);
-    heroCarousel.addEventListener("mouseleave", startAutoAdvance);
-    heroCarousel.addEventListener("focusin", stopAutoAdvance);
-    heroCarousel.addEventListener("focusout", (event) => {
-      if (!heroCarousel.contains(event.relatedTarget)) {
-        startAutoAdvance();
-      }
-    });
     document.addEventListener("visibilitychange", startAutoAdvance);
     reducedMotion.addEventListener("change", startAutoAdvance);
     showSlide(activeIndex >= 0 ? activeIndex : 0);
